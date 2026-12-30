@@ -1,0 +1,61 @@
+[workspace]
+members = [".", "contracts", "migrations"]
+resolver = "2"
+
+[package]
+name = "sonic4-online-server"
+version = "0.1.0"
+edition = "2021"
+description = "Online platform API for Sonic 4 Recompiled"
+license = "MIT"
+publish = false
+default-run = "sonic4-online-server"
+
+[lib]
+name = "sonic4_online_server"
+
+[features]
+default = []
+# S3-compatible attachment storage (STORAGE_BACKEND=s3).
+s3 = ["object_store/aws"]
+
+[dependencies]
+sonic4-online-contracts = { path = "contracts", features = ["openapi"] }
+migration = { path = "migrations" }
+axum = "0.8.9"
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "signal", "sync", "time", "fs"] }
+sea-orm = { version = "2.0.4", default-features = false, features = ["runtime-tokio-rustls", "sqlx-postgres", "macros", "with-chrono", "with-uuid", "with-json"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+chrono = "0.4.46"
+uuid = "1.29.3"
+argon2 = "0.6.0"
+rand = "0.10.5"
+sha2 = "0.11.3"
+hex = "0.4.3"
+base64 = "0.23.1"
+tracing = "0.1.45"
+dotenvy = "0.15.7"
+bytes = "1.12.2"
+async-trait = "0.1.92"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "json"] }
+tower-http = { version = "0.7.1", features = ["cors", "trace", "limit", "timeout", "request-id", "catch-panic", "set-header"] }
+utoipa = { version = "6.0.0", features = ["axum_extras", "chrono", "uuid"] }
+utoipa-axum = "0.3.0"
+utoipa-swagger-ui = { version = "10.0.2", features = ["axum", "vendored"] }
+lettre = { version = "0.11.26", default-features = false, features = ["builder", "smtp-transport", "tokio1-rustls-tls"] }
+object_store = "0.14.3"
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+tower = { version = "0.5.3", features = ["util"] }
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+
+# Argon2 is slow by design and unusable without optimisation, even in development.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily backup of the Sonic 4 Recompiled online platform
+
+[Timer]
+OnCalendar=*-*-* 04:15
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

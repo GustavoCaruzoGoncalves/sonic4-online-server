@@ -1,0 +1,8 @@
+[Unit]
+Description=Restart the Sonic 4 Recompiled online API if it stopped answering
+
+[Service]
+Type=oneshot
+# /health/live only: a database outage is not fixed by restarting the API.
+# try-restart leaves a service that was stopped on purpose alone.
+ExecStart=/bin/sh -c 'curl -fsS -o /dev/null -m 5 --retry 3 --retry-delay 5 --retry-all-errors http://127.0.0.1:8080/health/live || systemctl try-restart sonic4-online.service'

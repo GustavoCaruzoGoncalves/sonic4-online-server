@@ -1,0 +1,9 @@
+[Unit]
+Description=Check the Sonic 4 Recompiled online API every minute
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+
+[Install]
+WantedBy=timers.target

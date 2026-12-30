@@ -1,0 +1,22 @@
+[Unit]
+Description=Back up the Sonic 4 Recompiled online database and files
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=sonic4-online
+Group=sonic4-online
+# PostgreSQL on another port: add PGPORT in a drop-in (DEPLOYMENT.md, section 1).
+Environment=PGHOST=/var/run/postgresql PGDATABASE=sonic4_online
+Environment=STORAGE_DIR=/var/lib/sonic4-online/files BACKUP_DIR=/var/backups/sonic4-online KEEP_DAYS=14
+ExecStart=/usr/local/lib/sonic4-online/backup.sh
+UMask=0077
+Nice=10
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ReadWritePaths=/var/backups/sonic4-online
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX

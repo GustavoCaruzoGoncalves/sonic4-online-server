@@ -1,0 +1,29 @@
+# For servers that already run nginx. nginx refuses the second block until the certificate
+# exists, so install in this order (commands in DEPLOYMENT.md, section 3):
+#   1. only the port 80 block, then reload    2. certbot    3. the port 443 block, then reload
+# Remove the [::] lines if the server has no IPv6.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name api.example.com;
+    location ^~ /.well-known/acme-challenge/ { root /var/www/html; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name api.example.com;
+    ssl_certificate     /etc/letsencrypt/live/api.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/api.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    client_max_body_size 4m;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        # $remote_addr replaces, not appends: a client cannot choose its own address.
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

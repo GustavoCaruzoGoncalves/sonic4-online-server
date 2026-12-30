@@ -1,0 +1,9 @@
+# Caddy gets and renews the certificate by itself, redirects HTTP to HTTPS and sets
+# X-Forwarded-For / X-Forwarded-Proto, discarding whatever the client sent in them.
+api.example.com {
+	encode zstd gzip
+	request_body {
+		max_size 4MB
+	}
+	reverse_proxy 127.0.0.1:8080
+}
