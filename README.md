@@ -16,7 +16,7 @@ problem reports. Rust, Axum, SeaORM and PostgreSQL 19.
 
 ## Run it locally
 
-On Ubuntu or Debian, with Rust, `curl` and `gpg`. No root, no containers.
+On Ubuntu or Debian, with Rust, `curl`, `gpg` and `liburing2`. No root, no containers.
 
 ```bash
 scripts/dev.sh up
